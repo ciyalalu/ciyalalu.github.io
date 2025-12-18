@@ -1,0 +1,138 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #0f172a;
+    color: #e5e7eb;
+}
+
+/* HERO */
+.hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #022c22, #064e3b);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+.project-link {
+    text-decoration: none;
+    color: inherit;
+}
+
+.view-link {
+    display: block;
+    margin: 0 18px 20px;
+    color: #34d399;
+    font-weight: bold;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+}
+
+.hero h1 span {
+    color: #34d399;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+}
+
+.links a {
+    margin: 0 10px;
+    padding: 10px 20px;
+    border: 1px solid #34d399;
+    color: #34d399;
+    text-decoration: none;
+    border-radius: 30px;
+    transition: 0.3s;
+}
+
+.links a:hover {
+    background: #34d399;
+    color: #022c22;
+}
+
+/* SECTIONS */
+.section {
+    max-width: 1000px;
+    margin: 60px auto;
+    padding: 0 20px;
+}
+
+.section h2 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: #6ee7b7;
+}
+
+.bg {
+    background: #020617;
+    padding: 60px 20px;
+}
+
+/* GRID */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: #022c22;
+    padding: 20px;
+    text-align: center;
+    border-radius: 12px;
+    font-weight: bold;
+}
+
+/* PROJECT */
+.project {
+    background: #020617;
+    padding: 25px;
+    border-radius: 14px;
+}
+.project-card img {
+    width: 100%;
+    height: auto;
+    max-height: 260px;
+    object-fit: contain;
+    background: #022c22;
+    padding: 12px;
+}
+section ul {
+    padding-left: 20px;
+}
+
+section ul li::marker {
+    color: #34d399;
+}
+
+.project a {
+    color: #34d399;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #020617;
+    color: #9ca3af;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+    .hero h1 {
+        font-size: 2.2rem;
+    }
+}
