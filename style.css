@@ -5,8 +5,8 @@
 body {
     margin: 0;
     font-family: "Segoe UI", Arial, sans-serif;
-    background: #0f172a;
-    color: #e5e7eb;
+    background: linear-gradient(135deg, #022c22, #064e3b);
+    color: #ecfdf5;
 }
 
 /* HERO */
