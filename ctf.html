@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CTF Competition | Ciya Lalu</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(135deg, #022c22, #064e3b);
+    color: #ecfdf5;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 60px auto;
+    padding: 20px;
+}
+
+h1 { color: #34d399; }
+h2 { margin-top: 40px; color: #6ee7b7; }
+
+p, li {
+    line-height: 1.7;
+    color: #d1fae5;
+}
+
+ul { padding-left: 20px; }
+
+.screenshots {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.screenshots img {
+    width: 100%;
+    border-radius: 12px;
+    background: #022c22;
+    padding: 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.screenshots img:hover {
+    transform: scale(1.05);
+}
+
+.meta {
+    background: #020617;
+    padding: 20px;
+    border-radius: 14px;
+    margin-top: 20px;
+}
+
+.back {
+    display: inline-block;
+    margin-top: 40px;
+    color: #34d399;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* LIGHTBOX */
+#lightbox {
+    display: none;
+    position: fixed;
+    z-index: 999;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.9);
+    justify-content: center;
+    align-items: center;
+}
+
+#lightbox img {
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Capture The Flag (CTF) Competition</h1>
+
+<p>
+Participated in a cybersecurity Capture The Flag (CTF) competition,
+solving real-world security challenges involving web exploitation,
+analysis, and vulnerability identification.
+</p>
+
+<h2>🏆 Achievement</h2>
+<div class="meta">
+<p><strong>🥉 Position:</strong> 3rd Place</p>
+<p><strong>📍 Event:</strong> Zpaze CTF 2026 (Aloki 2.0)</p>
+<p><strong>📅 Date:</strong> 27 January 2026</p>
+<p><strong>🏫 Organizer:</strong> KMEA College of Arts & Science</p>
+</div>
+
+<h2>🧠 Challenges Solved</h2>
+<ul>
+<li>Web exploitation (login bypass, vulnerabilities)</li>
+<li>Basic cryptography challenges</li>
+<li>Security analysis and flag discovery</li>
+<li>Problem-solving under time constraints</li>
+</ul>
+
+<h2>📸 Event Poster</h2>
+
+<div class="screenshots">
+<img src="ctf2.jpeg" onclick="openImage(this.src)" alt="CTF Poster">
+<img src="ctf1.jpeg" onclick="openImage(this.src)" alt="CTF Poster">
+</div>
+
+<p>
+This competition enhanced my practical cybersecurity skills,
+including analytical thinking, vulnerability identification,
+and real-time problem solving.
+</p>
+
+<a href="index.html" class="back">← Back to Portfolio</a>
+
+</div>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" onclick="closeImage()">
+    <img id="lightbox-img">
+</div>
+
+<script>
+function openImage(src) {
+    document.getElementById("lightbox").style.display = "flex";
+    document.getElementById("lightbox-img").src = src;
+}
+
+function closeImage() {
+    document.getElementById("lightbox").style.display = "none";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Wazuh SOC Lab | Ciya Lalu</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(135deg, #022c22, #064e3b);
+    color: #ecfdf5;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 60px auto;
+    padding: 20px;
+}
+
+h1 { color: #34d399; }
+h2 { margin-top: 40px; color: #6ee7b7; }
+
+p, li {
+    line-height: 1.7;
+    color: #d1fae5;
+}
+
+ul { padding-left: 20px; }
+
+.screenshots {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.screenshots img {
+    width: 100%;
+    border-radius: 12px;
+    background: #022c22;
+    padding: 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+}
+
+.meta {
+    background: #020617;
+    padding: 20px;
+    border-radius: 14px;
+    margin-top: 20px;
+}
+
+.back {
+    display: inline-block;
+    margin-top: 40px;
+    color: #34d399;
+    text-decoration: none;
+    font-weight: bold;
+}
+#lightbox {
+    display: none;
+    position: fixed;
+    z-index: 999;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.9);
+    justify-content: center;
+    align-items: center;
+}
+
+#lightbox img {
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: 10px;
+}
+
+/* optional hover effect */
+.screenshots img {
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.screenshots img:hover {
+    transform: scale(1.05);
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Wazuh SOC Lab Implementation</h1>
+
+<p>
+Built a Security Operations Center (SOC) lab using Wazuh for real-time
+threat detection, log monitoring, and system integrity analysis.
+</p>
+
+<h2>🧠 Key Features</h2>
+<ul>
+<li>Real-time log monitoring using Wazuh agent</li>
+<li>File Integrity Monitoring (FIM)</li>
+<li>Detection of failed login attempts</li>
+<li>Security alert generation and analysis</li>
+</ul>
+
+<div class="meta">
+<p><strong>🛠 Tools:</strong> Wazuh, Windows, Linux</p>
+<p><strong>🎯 Focus:</strong> Threat Detection & SOC Monitoring</p>
+</div>
+
+<h2>📸 Lab Screenshots</h2>
+<div class="screenshots">
+<!-- <img src="wazuh1.png" alt="Wazuh Dashboard">
+<img src="wazuh2.png" alt="Alerts Detection"> -->
+<!-- <img src="wazuh3.png" alt="FIM Monitoring"> -->
+ <img src="wazuh1.png" onclick="openImage(this.src)" alt="Wazuh Dashboard">
+<img src="wazuh2.png" onclick="openImage(this.src)" alt="Alerts Detection">
+</div>
+
+<p>
+This project helped me understand real-world SOC workflows including
+log analysis, alert triage, and incident detection.
+</p>
+
+<a href="index.html" class="back">← Back to Portfolio</a>
+
+</div>
+
+<div id="lightbox" onclick="closeImage()">
+    <img id="lightbox-img">
+</div>
+
+<script>
+function openImage(src) {
+    document.getElementById("lightbox").style.display = "flex";
+    document.getElementById("lightbox-img").src = src;
+}
+
+function closeImage() {
+    document.getElementById("lightbox").style.display = "none";
+}
+</script>
+
+</body>
+</html>

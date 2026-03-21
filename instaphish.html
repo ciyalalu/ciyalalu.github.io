@@ -66,6 +66,36 @@ p {
             text-decoration: none;
             font-weight: bold;
         }
+
+        #lightbox {
+    display: none;
+    position: fixed;
+    z-index: 999;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.9);
+    justify-content: center;
+    align-items: center;
+}
+
+#lightbox img {
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: 12px;
+    box-shadow: 0 0 30px rgba(0,0,0,0.8);
+}
+
+/* hover effect */
+.screenshots img {
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.screenshots img:hover {
+    transform: scale(1.05);
+}
     </style>
 </head>
 <body>
@@ -110,9 +140,12 @@ p {
     <h2>📸 Screenshots</h2>
 
     <div class="screenshots">
-        <img src="login.png" alt="Instagram Phishing Login">
+        <!-- <img src="login.png" alt="Instagram Phishing Login">
         <img src="warning.png" alt="Security Warning Page">
-        <img src="socdash.png" alt="SOC Dashboard">
+        <img src="socdash.png" alt="SOC Dashboard"> -->
+        <img src="login.png" onclick="openImage(this.src)" alt="Instagram Phishing Login">
+<img src="warning.png" onclick="openImage(this.src)" alt="Security Warning Page">
+<img src="socdash.png" onclick="openImage(this.src)" alt="SOC Dashboard">
     </div>
 
     <p>
@@ -130,6 +163,21 @@ p {
     <a href="index.html" class="back">← Back to Portfolio</a>
 
 </div>
+
+<div id="lightbox" onclick="closeImage()">
+    <img id="lightbox-img">
+</div>
+
+<script>
+function openImage(src) {
+    document.getElementById("lightbox").style.display = "flex";
+    document.getElementById("lightbox-img").src = src;
+}
+
+function closeImage() {
+    document.getElementById("lightbox").style.display = "none";
+}
+</script>
 
 </body>
 </html>

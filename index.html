@@ -1,177 +1,287 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Ciya Lalu | Portfolio</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<title>Ciya Lalu | Portfolio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-    <style>
-        * {
-            box-sizing: border-box;
-            scroll-behavior: smooth;
-        }
+<style>
+* {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
 
-        body {
-            margin: 0;
-            font-family: "Segoe UI", Arial, sans-serif;
-            background: #0f172a;
-            color: #e5e7eb;
-        }
+body {
+    margin: 0;
+    font-family: "Courier New", monospace;
+    background: #0d1117;
+    color: #c9d1d9;
+}
 
-        /* HERO */
-        .hero {
-            min-height: 100vh;
-            background: linear-gradient(135deg, #022c22, #064e3b);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 20px;
-        }
+/* HERO */
+.hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #022c22, #064e3b);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+}
 
-        .hero img {
-            width: 140px;
-            height: 140px;
-            border-radius: 50%;
-            object-fit: cover;
-            margin-bottom: 20px;
-            border: 4px solid #34d399;
-        }
+.hero img {
+    width: 200px;        /* increase size */
+    height: 200px;
+    border-radius: 50%;
+    object-fit: cover;   /* keeps image properly cropped */
+    object-position: center top; /* adjust face position */
+    margin-bottom: 20px;
+    border: 4px solid #34d399;
+}
 
-        .hero h1 {
-            font-size: 3rem;
-            margin: 0;
-        }
+/* Typing */
+.cursor {
+    animation: blink 1s infinite;
+}
 
-        .hero h1 span {
-            color: #34d399;
-        }
+@keyframes blink {
+    50% { opacity: 0; }
+}
 
-        .hero p {
-            margin: 10px 0 20px;
-            font-size: 1.2rem;
-            color: #d1fae5;
-        }
+.hero h1 span {
+    color: #34d399;
+}
 
-        .social a {
-            margin: 0 10px;
-            font-size: 1.4rem;
-            color: #34d399;
-            text-decoration: none;
-            transition: 0.3s;
-        }
+.hero p {
+    margin: 10px 0 20px;
+    font-size: 1.2rem;
+    color: #d1fae5;
+}
 
-        .social a:hover {
-            color: #ecfdf5;
-        }
+/* SOCIAL */
+.social a {
+    margin: 0 10px;
+    font-size: 1.4rem;
+    color: #34d399;
+    text-decoration: none;
+    transition: 0.3s;
+}
 
-        /* SECTIONS */
-        section {
-            max-width: 1100px;
-            margin: 70px auto;
-            padding: 0 20px;
-        }
+.social a:hover {
+    color: #ecfdf5;
+    transform: scale(1.2);
+}
 
-        section h2 {
-            font-size: 2rem;
-            margin-bottom: 30px;
-            color: #6ee7b7;
-        }
+/* SECTIONS */
+section {
+    max-width: 1100px;
+    margin: 70px auto;
+    padding: 0 20px;
+}
 
-        .card {
-            background: #020617;
-            padding: 25px;
-            border-radius: 16px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
-        }
+/* Reveal animation */
+.hidden {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s ease;
+}
 
-        /* SKILLS */
-        .skills {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 20px;
-        }
+.show {
+    opacity: 1;
+    transform: translateY(0);
+}
 
-        .skill {
-            background: #022c22;
-            padding: 18px;
-            text-align: center;
-            border-radius: 12px;
-            font-weight: bold;
-        }
+section h2 {
+    font-size: 2rem;
+    margin-bottom: 30px;
+    color: #6ee7b7;
+}
 
-        /* PROJECTS GRID */
-        .project-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 30px;
-        }
+.card {
+    background: #161b22;
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
 
-        .project-card {
-            background: #020617;
-            border-radius: 18px;
-            overflow: hidden;
-            box-shadow: 0 12px 30px rgba(0,0,0,0.6);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
+.card a {
+    color: #34d399;
+    text-decoration: none;
+    transition: 0.3s;
+}
 
-        .project-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 18px 40px rgba(0,0,0,0.8);
-        }
+.card a:hover {
+    text-decoration: underline;
+    color: #6ee7b7;
+}
 
-        .project-card img {
-            width: 100%;
-            height: 180px;
-            object-fit: cover;
-        }
 
-        .project-card h3 {
-            color: #34d399;
-            margin: 18px;
-        }
+/* SKILLS */
+.skills {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 20px;
+}
 
-        .project-card p {
-            margin: 0 18px 18px;
-            color: #cbd5f5;
-            font-size: 0.95rem;
-            line-height: 1.6;
-        }
+.skill {
+    background: #022c22;
+    padding: 18px;
+    text-align: center;
+    border-radius: 12px;
+    font-weight: bold;
+    transition: 0.3s;
+}
 
-        .project-card a {
-            display: block;
-            margin: 0 18px 20px;
-            color: #34d399;
-            text-decoration: none;
-            font-weight: bold;
-        }
+.skill:hover {
+    transform: scale(1.08);
+    background: #034d3b;
+}
 
-        /* FOOTER */
-        footer {
-            text-align: center;
-            padding: 25px;
-            background: #020617;
-            color: #9ca3af;
-        }
+/* PROJECTS */
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+.project-card {
+    background: #161b22;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+    transition: 0.3s;
+ max-width: 320px;
+    display: flex;              /* IMPORTANT */
+    flex-direction: column;     /* IMPORTANT */
+    height: 100%;               /* IMPORTANT */
+}
 
-        @media (max-width: 600px) {
-            .hero h1 {
-                font-size: 2.2rem;
-            }
-        }
-    </style>
+.project-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.9);
+}
+.project-card img {
+    width: 100%;
+    height: 180px;        /* SAME as project cards */
+    object-fit: contain;  /* IMPORTANT: no cropping */
+    background: #022c22;  /* fills empty space nicely */
+    padding: 10px;
+}
+
+.project-card h3 {
+    color: #34d399;
+    margin: 18px;
+}
+.project-card p {
+    margin: 0 18px 18px;
+    color: #cbd5f5;
+    font-size: 0.95rem;
+    line-height: 1.6;
+
+    flex-grow: 1; /* THIS makes all cards equal */
+}
+
+.profile-pic {
+    box-shadow: 0 0 25px rgba(52, 211, 153, 0.5);
+}
+.project-card a {
+    display: block;
+    margin: 0 18px 20px;
+    color: #34d399;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #020617;
+    color: #9ca3af;
+}
+a {
+    text-decoration: none;
+}
+/* Responsive */
+@media (max-width: 600px) {
+    .hero h1 {
+        font-size: 2.2rem;
+    }
+}
+#lightbox {
+    display: none;
+    position: fixed;
+    z-index: 9999; /* VERY IMPORTANT */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    background: rgba(0,0,0,0.95);
+
+    justify-content: center;
+    align-items: center;
+}
+
+#lightbox img {
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: 10px;
+    box-shadow: 0 0 40px rgba(0,0,0,0.8);
+}
+.badge-top {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 100px;
+}
+
+.badge-top:hover {
+    transform: scale(1.05);
+}
+.profile-container {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    margin-bottom: 20px;
+}
+
+.profile-pic {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #34d399;
+}
+
+/* BADGE INSIDE CIRCLE */
+.badge-overlay {
+    position: absolute;
+    bottom: 5px;
+    right: 5px;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: #0d1117;
+    padding: 5px;
+    box-shadow: 0 0 15px rgba(255, 85, 0, 0.8);
+    border: 2px solid #fff;
+}
+</style>
 </head>
+
 <body>
 
 <!-- HERO -->
 <div class="hero">
-    <img src="xia.jpg" alt="Ciya Lalu">
-    <h1>Hi, I'm <span>Ciya Lalu</span></h1>
-    <p>Python Developer | Cybersecurity | SOC | VAPT</p>
+    <!-- <img src="badge.png" class="badge-top" alt="CSA Badge"> -->
+    <img src="xia.png" alt="Ciya Lalu">
+
+    <h1>> <span id="typing"></span><span class="cursor">|</span></h1>
+
+    <p>Certified SOC Analyst |Cyber Security Analyst | VAPT</p>
 
     <div class="social">
         <a href="https://github.com/ciyalalu" target="_blank"><i class="fab fa-github"></i></a>
@@ -181,99 +291,177 @@
 </div>
 
 <!-- ABOUT -->
-<section>
-    <h2>About Me</h2>
+<section class="hidden">
+    <h2>> About Me</h2>
     <div class="card">
-       <p>
-    <strong>Entry-level Cybersecurity Analyst & Trainer</strong> with hands-on experience in phishing detection, alert triage, and log analysis through real-world simulations and labs, along with proven ability to deliver cybersecurity awareness workshops and practical security training.
-</p>
-
+        <p>
+        Entry-level Cybersecurity Analyst & Trainer with hands-on experience in phishing detection,
+        alert triage, and log analysis through real-world simulations.
+        </p>
     </div>
 </section>
 
 <!-- SKILLS -->
-<section>
-    <h2>Skills</h2>
+<section class="hidden">
+    <h2>>Skills</h2>
     <div class="skills">
         <div class="skill">Python</div>
         <div class="skill">Django</div>
         <div class="skill">HTML & CSS</div>
-        <div class="skill">Git & GitHub</div>
-        <div class="skill">SOC Fundamentals</div>
-        <div class="skill">Phishing Analysis</div>
-        <div class="skill">VAPT (Basics)</div>
+        <div class="skill">Wazuh</div>
+        <div class="skill">SOC</div>
+        <div class="skill">Phishing</div>
+        <div class="skill">VAPT</div>
         <div class="skill">Wireshark</div>
+    </div>
+</section>
+<section class="hidden">
+    <h2>> Certifications</h2>
+
+    <div class="project-grid">
+
+        <div class="project-card" onclick="openImage('CSA_Certificate.png')">
+            <img src="CSA_Certificate.png">
+            <h3>Certified SOC Analyst</h3>
+        </div>
+
+        <div class="project-card" onclick="openImage('RedTeam_CICSA.png')">
+            <img src="RedTeam_CICSA.png">
+            <h3>CICSA Certification</h3>
+        </div>
+
     </div>
 </section>
 
 <!-- PROJECTS -->
-<!-- PROJECTS & WORKSHOPS -->
-<section>
-    <h2>Projects & Workshops</h2>
+<section class="hidden">
+    <h2>> Projects</h2>
 
     <div class="project-grid">
 
-        <!-- INSTAPHISH SOC LAB CARD -->
-<div class="project-card"
-     onclick="location.href='instaphish.html'"
-     style="cursor:pointer;">
+        <!-- PROJECT 1 -->
+          <a href="wazuh.html" class="project-link">
+            <div class="project-card">
+                <img src="wazuh.png">
+                <h3>Wazuh SIEM Lab</h3>
+                <p>Phishing simulator with credential capture & brute-force detection.</p>
+            </div>
+        </a>
+    
+<a href="splunk.html" class="project-link">
+            <div class="project-card">
+                <img src="splunk.png">
+                <h3>Splunk SIEM Lab</h3>
+                <p>Phishing simulator with credential capture & brute-force detection.</p>
+            </div>
+        </a>
+        <a href="instaphish.html" class="project-link">
+            <div class="project-card">
+                <img src="insta.png">
+                <h3>InstaPhish SOC Lab</h3>
+                <p>Phishing simulator with credential capture & brute-force detection.</p>
+            </div>
+        </a>
 
-    <img src="insta.png" alt="InstaPhish Login">
+        <!-- PROJECT 2 -->
+        <a href="cybersecurity-workshop.html" class="project-link">
+            <div class="project-card">
+                <img src="workshop.jpeg">
+                <h3>Cybersecurity Workshops</h3>
+                <p>Conducted awareness sessions on phishing & security basics.</p>
+            </div>
+        </a>
 
-    <h3>InstaPhish – Instagram Phishing & SOC Lab</h3>
-
-    <p>
-        Realistic Instagram-style phishing simulator with SOC dashboard.
-        Captures credentials, shows phishing warnings, and detects brute-force
-        attacks with severity levels.
-    </p>
-
-    <a href="https://github.com/ciyalalu/insta-phish-soc-lab"
-       target="_blank"
-       onclick="event.stopPropagation();">
-        View on GitHub →
-    </a>
-</div>
-
-
-      <!-- CYBERSECURITY WORKSHOP CARD -->
-<div class="project-card"
-     onclick="location.href='cybersecurity-workshop.html'"
-     style="cursor:pointer;">
-
-    <img src="workshop.jpeg" alt="Cybersecurity Workshop">
-
-    <h3>Cybersecurity Awareness Workshops</h3>
-
-    <p>
-        Conducted cybersecurity awareness sessions for students,
-        focusing on phishing, password security, and SOC fundamentals.
-    </p>
-
-    <span style="margin:0 18px 20px; color:#34d399; font-weight:bold;">
-        View Workshop Details →
-    </span>
-</div>
-  
 
     </div>
 </section>
 
+<section class="hidden">
+    <h2>> Achievements</h2>
 
+    <div class="project-grid">
+
+<!-- Achievmnets: -->
+  <a href="ctf.html" class="project-link">
+            <div class="project-card">
+                <img src="prize.jpg">
+                <h3>Capture The Flag</h3>
+                <p>CTF Competition</p>
+            </div>
+        </a>
+
+  </div>
+</section>
 
 <!-- CONTACT -->
-<section>
-    <h2>Contact</h2>
+<section class="hidden">
+    <h2>>Connect</h2>
     <div class="card">
-        <p><strong>Email:</strong> ciyalalu.7279@gmail.com</p>
-        <p><strong>GitHub:</strong> <a href="https://github.com/ciyalalu" target="_blank">github.com/ciyalalu</a></p>
-        <p><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/ciya-lalu-212b8a261" target="_blank">ciya-lalu</a></p>
+       <p>Email: 
+    <a href="mailto:ciyalalu.7279@gmail.com">ciyalalu.7279@gmail.com</a>
+</p>
+
+<p>GitHub: 
+    <a href="https://github.com/ciyalalu" target="_blank">
+        github.com/ciyalalu
+    </a>
+</p>
+
+<p>LinkedIn: 
+    <a href="https://www.linkedin.com/in/ciya-lalu-212b8a261" target="_blank">
+        ciya-lalu
+    </a>
+</p>
     </div>
 </section>
 
 <footer>
-    © 2025 Ciya Lalu
+    > Designed & Secured by Ciya Lalu 🔐
 </footer>
 
+<script>
+// Typing animation
+const text = "Hi, I'm Ciya Lalu";
+let i = 0;
+
+function typing() {
+    if (i < text.length) {
+        document.getElementById("typing").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typing, 80);
+    }
+}
+typing();
+
+// Scroll animation
+const hidden = document.querySelectorAll(".hidden");
+
+window.addEventListener("scroll", () => {
+    hidden.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 50) {
+            el.classList.add("show");
+        }
+    });
+});
+</script>
+<div id="lightbox" onclick="closeImage()">
+    <img id="lightbox-img">
+</div>
+
+<script>
+function openImage(src) {
+    const lightbox = document.getElementById("lightbox");
+    lightbox.style.display = "flex";
+    document.getElementById("lightbox-img").src = src;
+
+    document.body.style.overflow = "hidden"; // stop scrolling
+}
+
+function closeImage() {
+    document.getElementById("lightbox").style.display = "none";
+    document.body.style.overflow = "auto";
+}
+</script>
 </body>
 </html>
